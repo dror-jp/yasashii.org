@@ -13,6 +13,8 @@
 
 ## For AI agents
 
+- **Claude connector directory** — [claude.ai/directory/connectors/yasashii-org](https://claude.ai/directory/connectors/yasashii-org)
+  (community connector; add it from the directory in Claude, no setup)
 - **Remote MCP server** — `https://mcp.yasashii.org/mcp` (Streamable HTTP, no auth; source in [`remote-mcp/`](remote-mcp/))
 - **MCP server** ([`mcp/`](mcp/)) — `npx -y @dror-jp/yasashii-org-mcp`
   ([npm](https://www.npmjs.com/package/@dror-jp/yasashii-org-mcp), official MCP Registry: `io.github.dror-jp/yasashii-org-mcp`).

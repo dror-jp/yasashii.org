@@ -24,6 +24,10 @@ layout: "page"
 
 AIエージェント（Claude など）から、この サイトの データを 関数として 呼べます。
 
+**Claude で 使う 方法**: Claude の コネクタの 一覧に のって います。一覧から えらぶだけで 使えます。
+
+[Claude の コネクタの 一覧（yasashii.org）](https://claude.ai/directory/connectors/yasashii-org)
+
 **ネットで つなぐ 方法（リモート）**: 登録や 認証《にんしょう》は いりません。無料です（Streamable HTTP）。
 
 ```
