@@ -1,6 +1,6 @@
 # yasashii.org
 
-> 行政手続き・防災情報の「やさしい日本語」版ライブラリ。国の一次情報（総務省・入管庁・内閣府・消防庁・e-Gov法令）に基づいてゼロから書き、人が検証した文書だけを verified と表示します。政府・役所のサイトではありません（運営: DroR Corporation、非営利・広告なし）。
+> 行政手続き・防災情報の「やさしい日本語」版ライブラリ。国の一次情報（総務省・入管庁・内閣府・消防庁・e-Gov法令）に基づいてゼロから書き、人が検証した文書だけを verified と表示します。政府・役所のサイトではありません（運営: DroR Corporation、公益目的・広告なし）。
 
 Notation: 《…》= ふりがな (ruby) for the preceding kanji. Half-width spaces = 分かち書き word breaks.
 If anything here differs from an official government page, the official page is correct.
