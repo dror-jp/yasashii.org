@@ -1,6 +1,6 @@
 # yasashii.org — full text for LLMs
 # 行政手続き・防災情報の「やさしい日本語」版ライブラリ。国の一次情報に基づいてゼロから書き、人が検証しています。
-# NOT a government website. Operated by DroR Corporation (https://dror.co.jp), non-commercial.
+# NOT a government website. Operated by DroR Corporation (https://dror.co.jp) as a non-commercial, public-interest project.
 # 役所のページと内容がちがうときは、役所のページが正しいです。
 # Notation: 《…》= furigana (ruby) for the preceding kanji. Half-width spaces = wakachi-gaki word breaks.
 # License: CC BY 4.0 — attribution: yasashii.org (DroR Corporation)
