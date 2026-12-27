@@ -5,7 +5,7 @@
 行政手続きと防災の情報を、やさしい日本語で書いた文書集です。国の一次情報をもとにゼロから書き、人が確認した日付を各文書に載せています。
 
 > yasashii.org is **not** a government website. If anything differs from an official page, the official page is correct.
-> Run by [DroR Corporation](https://dror.co.jp) (株式会社DroR) as a non-commercial, public-interest project. No ads.
+> Run by [DroR Corporation](https://dror.co.jp) (株式会社DroR) as a public-interest project. No ads.
 
 - Site: https://yasashii.org
 - 30 documents: administrative procedures (19), disaster preparedness and emergencies (10), daily life (1)
@@ -50,7 +50,7 @@ Claude Desktop and other MCP clients:
 
 The text is CC BY 4.0. Local governments, schools and support groups may print, distribute and rewrite it for their area without asking — just credit "yasashii.org".
 
-文章は CC BY 4.0 です。役所・学校・支援団体は、許可なく印刷・配布し、地域に合わせて書き換えられます。「出典: yasashii.org」と書いてください。
+文章は CC BY 4.0 です。役所・学校・支援団体は、許可なく印刷・配布し、地域に合わせて書き換えられます。「出典: yasashii.org」と書いてください。担当者向けの案内: https://yasashii.org/jichitai/
 
 ## Toolkit
 

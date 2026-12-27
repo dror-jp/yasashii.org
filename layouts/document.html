@@ -1,7 +1,9 @@
 {{ define "main" }}
 {{ $p := .Params }}
+{{ $id := path.Base .File.Dir }}
+{{ $plain := .Title | replaceRE "《[^》]*》" "" }}
 <div class="container">
-  <p class="crumb"><a href="{{ "/" | relURL }}">ホーム</a> / <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> /</p>
+  <p class="crumb"><a href="{{ "/" | relURL }}">ホーム</a> / <a href="{{ .Parent.RelPermalink }}">{{ partial "ruby.html" .Parent.Title }}</a> /</p>
   <div class="page-head">
     <h1>{{ partial "ruby.html" .Title }}</h1>
     <p class="summary">{{ partial "ruby.html" $p.summary }}</p>
@@ -15,7 +17,23 @@
     </div>
   </div>
 
+  {{ if ge (len (findRE `(?m)^## ` .RawContent)) 4 }}
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">この ページに 書いて あること</h2>
+    {{ partial "ruby.html" .TableOfContents }}
+  </nav>
+  {{ end }}
+
   <div class="content-body">{{ partial "ruby.html" .Content }}</div>
+
+  {{ with index (.Parent.Params.other_languages | default dict) $id }}
+  <p class="other-lang">ほかの ことばの 案内（東京の 情報。この ページの 翻訳では ありません）:
+    <a href="https://official.tokyo.jp/{{ . }}" lang="en" hreflang="en">English</a>
+    <a href="https://official.tokyo.jp/zh/{{ . }}" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+    <a href="https://official.tokyo.jp/vi/{{ . }}" lang="vi" hreflang="vi">Tiếng Việt</a>
+    <a href="https://official.tokyo.jp/ne/{{ . }}" lang="ne" hreflang="ne">नेपाली</a>
+  </p>
+  {{ end }}
 
   {{ with $p.terms }}
   <section class="block">
@@ -48,8 +66,22 @@
     </ul>
   </section>
 
+  {{ $parent := .Parent }}
+  {{ range .Parent.Params.groups }}
+    {{ if in .docs $id }}
+  <section class="block related">
+    <h2>いっしょに 読む ページ</h2>
+    <ul>
+      {{ range .docs }}{{ if ne . $id }}{{ with $parent.GetPage . }}
+      <li><a href="{{ .RelPermalink }}">{{ partial "ruby.html" .Title }}</a></li>
+      {{ end }}{{ end }}{{ end }}
+    </ul>
+  </section>
+    {{ end }}
+  {{ end }}
+
   {{ with $p.scores }}
-  <section class="block">
+  <section class="block screen-only">
     <h2>この 文章の チェック</h2>
     <p class="small muted">機械で しらべた 結果です（国の ガイドラインに そって 作りました）。</p>
     <div class="score-row">
@@ -60,12 +92,14 @@
   </section>
   {{ end }}
 
-  <section class="block">
-    <h2>この 文章を 使いたい 人へ</h2>
-    <p>役所・学校・支援団体の みなさんは、この 文章を 自由に コピーして 使えます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="noopener">CC BY 4.0</a>・出典「yasashii.org」を 書いてください）。</p>
+  <section class="block screen-only">
+    <h2>自治体・学校・支援団体の方へ</h2>
+    <p>このページは、許可の申請なしで、印刷・配布・書き換えができます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="noopener">CC BY 4.0</a>）。ブラウザーの「印刷」で、A4の配布資料になります。出典は次のように書いてください。書き換えたときは、変えたことも書いてください（確認日は、書き換える前の文章のものです）。</p>
+    <p class="cite">出典: yasashii.org (DroR Corporation)「{{ $plain }}」{{ .Permalink }}（CC BY 4.0、確認日 {{ $p.last_verified }}）</p>
+    <p class="small"><a href="{{ "/jichitai/" | relURL }}">作り方と確認の手順、書き換えるときの注意</a></p>
   </section>
 
-  <section class="block">
+  <section class="block screen-only">
     <h2>まちがいを 見つけたら</h2>
     <p>この ページに まちがいが あったら、教えて ください。</p>
     <ul>
@@ -74,5 +108,12 @@
     </ul>
     <p class="small muted">返事が できない ことが あります。一人ひとりの 相談には 答えられません。</p>
   </section>
+
+  <div class="print-source">
+    {{ with images.QR .Permalink (dict "level" "medium" "scale" 4 "targetDir" "qr") }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}
+    <p>出典: yasashii.org (DroR Corporation)「{{ $plain }}」{{ .Permalink }}<br>
+    人が 確認した 日: {{ $p.last_verified }}　／　CC BY 4.0<br>
+    {{ site.Params.notGovernment }} 手続きは 変わる ことが あります。役所の ページと ちがう ときは、役所の ページが 正しいです。</p>
+  </div>
 </div>
 {{ end }}
