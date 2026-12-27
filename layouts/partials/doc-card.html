@@ -1,4 +1,4 @@
-<a class="scene-card" href="{{ .RelPermalink }}">
+<a class="doc-row" href="{{ .RelPermalink }}">
   <h3>{{ partial "ruby.html" .Title }}</h3>
   <p>{{ partial "ruby.html" (.Params.summary | default "") }}</p>
   {{ if eq .Params.tier "draft" }}<span class="badge-soon">下書き</span>{{ end }}

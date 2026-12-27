@@ -1,7 +1,12 @@
 {{ define "main" }}
-<article class="page-body">
-  <h1>ページが 見つかりません</h1>
-  <p>この ページは ありません。住所（URL）が まちがって いるかも しれません。</p>
-  <p><a href="{{ "/" | relURL }}">最初の ページに もどる</a></p>
-</article>
+<div class="page-top"><div class="container">
+  <div class="page-head">
+    <h1>ページが 見つかりません</h1>
+    <p class="summary">この ページは ありません。住所（URL）が まちがって いるかも しれません。</p>
+  </div>
+</div></div>
+<div class="container">
+  <p class="back"><a href="{{ "/" | relURL }}">最初の ページに もどる</a></p>
+  <p class="back"><a href="{{ "/bunsho/" | relURL }}">文書の 一覧を 見る</a></p>
+</div>
 {{ end }}

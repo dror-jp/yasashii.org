@@ -1,28 +1,23 @@
 {{ define "main" }}
-<div class="container">
+{{ $plain := .Params.plain }}
+<div class="page-top{{ if $plain }} plain{{ end }}"><div class="container">
   <p class="crumb"><a href="{{ "/" | relURL }}">ホーム</a> /</p>
   <div class="page-head">
     <h1>{{ partial "ruby.html" .Title }}</h1>
     {{ with .Params.summary }}<p class="summary">{{ partial "ruby.html" . }}</p>{{ end }}
+    {{ with .Params.glance }}
+    <dl class="facts">
+      {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+    </dl>
+    {{ end }}
   </div>
+</div></div>
+<div class="container{{ if $plain }} plain{{ end }}">
   <div class="content-body">{{ partial "ruby.html" .Content }}</div>
   {{ with .Params.source_links }}
-  <section class="block">
+  <section class="block" id="links">
     <h2>リンク（確認済み）</h2>
-    <ul class="official-links">
-      {{ range . }}
-        <li>
-          <a href="{{ .url }}" rel="noopener">
-            <span class="link-label">{{ .label }}</span>
-            <span class="link-meta">
-              <span class="domain-pill">{{ (urls.Parse .url).Host }}</span>
-              <span class="link-publisher">{{ .publisher }}</span>
-              <span class="link-verified">確認日 {{ .verified }}</span>
-            </span>
-          </a>
-        </li>
-      {{ end }}
-    </ul>
+    {{ partial "source-links.html" . }}
   </section>
   {{ end }}
 </div>
