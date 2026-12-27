@@ -10,16 +10,22 @@
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
 
-{{- /* Open Graph + Twitter cards. No og:image yet: there is no share image
-     in static/ (add static/og/default.png 1200x630, then og:image and
-     twitter:card "summary_large_image"). */}}
+{{- with .OutputFormats.Get "MD" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
+{{- end }}
+
+{{- /* Open Graph + Twitter cards */}}
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ "og/default.png" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="yasashii.org — 役所の 情報を、やさしい 日本語で。">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $desc }}">
 {{ partial "jsonld.html" . }}

@@ -1,12 +1,12 @@
 {{- /* Structured data. Site-wide: WebSite + Organization (publisher = DroR Corporation).
-     Document pages (layout "document"): Article with dateModified = last_verified,
-     license = CC BY 4.0 and isBasedOn = source_links. */ -}}
+     Every page but home: BreadcrumbList. Documents: Article (dateModified = last_verified,
+     isBasedOn = source_links). /data/: Dataset. */ -}}
+{{- $license := "https://creativecommons.org/licenses/by/4.0/" -}}
 {{- $org := dict
       "@type" "Organization"
       "name" site.Params.operatorName
       "alternateName" "株式会社DroR"
       "url" site.Params.operatorUrl
-      "sameAs" (slice site.Params.operatorUrl)
 -}}
 {{- $website := dict
       "@context" "https://schema.org"
@@ -15,36 +15,69 @@
       "url" site.BaseURL
       "description" (printf "役所の 手続きと 防災の 情報を、やさしい 日本語で 読めます。%s" site.Params.notGovernment)
       "inLanguage" "ja"
+      "license" $license
       "publisher" $org
 -}}
 <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+{{- if not .IsHome -}}
+  {{- $chain := slice . -}}
+  {{- range .Ancestors }}{{ $chain = $chain | append . }}{{ end -}}
+  {{- $items := slice -}}
+  {{- range $i, $p := collections.Reverse $chain -}}
+    {{- $items = $items | append (dict
+          "@type" "ListItem"
+          "position" (add $i 1)
+          "name" (cond $p.IsHome site.Title ($p.Title | replaceRE "《[^》]*》" ""))
+          "item" $p.Permalink) -}}
+  {{- end -}}
+  {{- $crumbs := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items -}}
+  <script type="application/ld+json">{{ $crumbs | jsonify | safeJS }}</script>
+{{- end -}}
 {{- if eq .Params.layout "document" -}}
   {{- $based := slice -}}
-  {{- range .Params.source_links }}{{ $based = $based | append .url }}{{ end -}}
+  {{- range .Params.source_links }}{{ $based = $based | append (dict "@type" "WebPage" "name" .label "url" .url "publisher" (dict "@type" "Organization" "name" .publisher)) }}{{ end -}}
+  {{- $terms := slice -}}
+  {{- range .Params.terms }}{{ $terms = $terms | append (dict "@type" "DefinedTerm" "name" .word "description" (.meaning | replaceRE "《[^》]*》" "")) }}{{ end -}}
   {{- $article := dict
         "@context" "https://schema.org"
         "@type" "Article"
         "headline" (.Title | replaceRE "《[^》]*》" "")
         "description" (.Params.summary | default "" | replaceRE "《[^》]*》" "")
         "url" .Permalink
+        "mainEntityOfPage" .Permalink
         "inLanguage" "ja"
         "dateModified" .Params.last_verified
+        "author" $org
         "publisher" $org
-        "license" "https://creativecommons.org/licenses/by/4.0/"
+        "isAccessibleForFree" true
+        "license" $license
   -}}
-  {{- if $based -}}
-    {{- $article = dict
-          "@context" "https://schema.org"
-          "@type" "Article"
-          "headline" (.Title | replaceRE "《[^》]*》" "")
-          "description" (.Params.summary | default "" | replaceRE "《[^》]*》" "")
-          "url" .Permalink
-          "inLanguage" "ja"
-          "dateModified" .Params.last_verified
-          "publisher" $org
-          "license" "https://creativecommons.org/licenses/by/4.0/"
-          "isBasedOn" $based
-    -}}
-  {{- end -}}
+  {{- with $based }}{{ $article = merge $article (dict "isBasedOn" .) }}{{ end -}}
+  {{- with $terms }}{{ $article = merge $article (dict "mentions" .) }}{{ end -}}
   <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+{{- end -}}
+{{- if eq .RelPermalink "/data/" -}}
+  {{- $dist := slice -}}
+  {{- range slice "api/documents.json" "api/terms.json" -}}
+    {{- $dist = $dist | append (dict "@type" "DataDownload" "encodingFormat" "application/json" "contentUrl" (. | absURL)) -}}
+  {{- end -}}
+  {{- $dist = $dist | append (dict "@type" "DataDownload" "encodingFormat" "text/plain" "contentUrl" ("llms-full.txt" | absURL)) -}}
+  {{- $dates := slice -}}
+  {{- range where site.RegularPages "Section" "bunsho" }}{{ with .Params.last_verified }}{{ $dates = $dates | append . }}{{ end }}{{ end -}}
+  {{- $dataset := dict
+        "@context" "https://schema.org"
+        "@type" "Dataset"
+        "name" "yasashii.org — 行政手続き・防災の やさしい日本語 文書データ"
+        "description" "日本の行政手続きと防災の情報を、やさしい日本語で書いた文書のデータ。文書ごとに、もとにした公式ページのURLと、人が確認した日付が入っています。政府・役所のデータではありません。"
+        "url" .Permalink
+        "inLanguage" "ja"
+        "dateModified" (index (sort $dates "value" "desc") 0)
+        "creator" $org
+        "publisher" $org
+        "license" $license
+        "isAccessibleForFree" true
+        "keywords" (slice "やさしい日本語" "行政手続き" "防災" "多文化共生" "Easy Japanese")
+        "distribution" $dist
+  -}}
+  <script type="application/ld+json">{{ $dataset | jsonify | safeJS }}</script>
 {{- end -}}

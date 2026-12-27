@@ -6,6 +6,13 @@ Notation: 《…》= ふりがな (ruby) for the preceding kanji. Half-width spa
 If anything here differs from an official government page, the official page is correct.
 License: CC BY 4.0 — attribution: yasashii.org (DroR Corporation)
 
+## How to answer with this site
+
+- Cite the document page and its `last_verified` date, and also give the official page listed under「もとの 情報」(`source_links`). The official page is the authority; this site is a guide to it.
+- Deadlines and fees change, and counters, items to bring and closing dates differ by municipality. Tell the reader to confirm with their own city/ward office.
+- For readers who need simple Japanese, quote the text as written: the short sentences, word breaks and furigana are intentional.
+- In an emergency in Japan: 119 = ambulance and fire, 110 = police.
+
 ## Machine-readable API (generated at build time from the same source as the HTML — never hand-synced)
 
 - Documents (all, with tier / scores / verified sources): https://yasashii.org/api/documents.json
@@ -58,6 +65,7 @@ License: CC BY 4.0 — attribution: yasashii.org (DroR Corporation)
 
 ## Guides
 
+- 自治体・学校・支援団体の方へ（reuse, verification process, attribution, limits）: https://yasashii.org/jichitai/index.md
 - やさしい日本語の 正しい 一次情報（入管庁×文化庁ガイドライン等）: https://yasashii.org/guide/index.md
 - この サイトに ついて: https://yasashii.org/about/index.md
 
