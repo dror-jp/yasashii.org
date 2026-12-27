@@ -2,20 +2,19 @@
 {{ $p := .Params }}
 {{ $id := path.Base .File.Dir }}
 {{ $plain := .Title | replaceRE "《[^》]*》" "" }}
-<div class="container">
+<div class="page-top"><div class="container">
   <p class="crumb"><a href="{{ "/" | relURL }}">ホーム</a> / <a href="{{ .Parent.RelPermalink }}">{{ partial "ruby.html" .Parent.Title }}</a> /</p>
   <div class="page-head">
     <h1>{{ partial "ruby.html" .Title }}</h1>
     <p class="summary">{{ partial "ruby.html" $p.summary }}</p>
-    <div class="facts-row">
-      {{ if eq $p.tier "verified" }}
-        <span class="fact-chip tier-verified">✓ 人が 確認しました（{{ $p.last_verified }}）</span>
-      {{ else }}
-        <span class="fact-chip tier-draft">下書き — まだ 人の 確認が 終わっていません</span>
-      {{ end }}
-      <span class="fact-chip"><b>もとの情報</b> {{ len $p.source_links }}件 確認済み</span>
-    </div>
+    {{ if eq $p.tier "verified" }}
+    <p class="verified">人が 確認しました（<time datetime="{{ $p.last_verified }}">{{ $p.last_verified }}</time>）。<a href="#moto">もとの 情報 {{ len $p.source_links }}件（確認済み）</a></p>
+    {{ else }}
+    <p class="draft">下書き — まだ 人の 確認が 終わっていません</p>
+    {{ end }}
   </div>
+</div></div>
+<div class="container">
 
   {{ if ge (len (findRE `(?m)^## ` .RawContent)) 4 }}
   <nav class="toc" aria-labelledby="toc-title">
@@ -24,7 +23,8 @@
   </nav>
   {{ end }}
 
-  <div class="content-body">{{ partial "ruby.html" .Content }}</div>
+  {{- /* 「…」だけの 段落は、窓口で 見せる ことば。枠で 囲む */}}
+  <div class="content-body">{{ partial "ruby.html" (.Content | replaceRE `<p>(「[^\n]*」)</p>` `<p class="phrase">$1</p>`) }}</div>
 
   {{ with index (.Parent.Params.other_languages | default dict) $id }}
   <p class="other-lang">ほかの ことばの 案内（東京の 情報。この ページの 翻訳では ありません）:
@@ -36,7 +36,7 @@
   {{ end }}
 
   {{ with $p.terms }}
-  <section class="block">
+  <section class="block" id="kotoba">
     <h2>ことばの せつめい</h2>
     <dl class="terms">
       {{ range . }}
@@ -47,23 +47,12 @@
   </section>
   {{ end }}
 
-  <section class="block">
+  <section class="block" id="moto">
     <h2>もとの 情報（正しいのは こちら）</h2>
-    <p class="small muted">この ページと ちがうことが 書いてあったら、下の 役所の ページが 正しいです。</p>
-    <ul class="official-links">
-      {{ range $p.source_links }}
-        <li>
-          <a href="{{ .url }}" rel="noopener">
-            <span class="link-label">{{ .label }}</span>
-            <span class="link-meta">
-              <span class="domain-pill">{{ (urls.Parse .url).Host }}</span>
-              <span class="link-publisher">{{ .publisher }}</span>
-              <span class="link-verified">確認日 {{ .verified }}</span>
-            </span>
-          </a>
-        </li>
-      {{ end }}
-    </ul>
+    <div>
+    <p>この ページと ちがうことが 書いてあったら、下の 役所の ページが 正しいです。</p>
+    {{ partial "source-links.html" $p.source_links }}
+    </div>
   </section>
 
   {{ $parent := .Parent }}
@@ -83,30 +72,36 @@
   {{ with $p.scores }}
   <section class="block screen-only">
     <h2>この 文章の チェック</h2>
-    <p class="small muted">機械で しらべた 結果です（国の ガイドラインに そって 作りました）。</p>
-    <div class="score-row">
-      <span class="fact-chip"><b>一文の長さ</b> 平均{{ .avg_sentence_chars }}字</span>
-      <span class="fact-chip"><b>漢語率</b> {{ .kango_rate }}%</span>
-      <span class="fact-chip"><b>要確認</b> {{ .warning_count }}件</span>
+    <div>
+    <p>機械で しらべた 結果です（国の ガイドラインに そって 作りました）。</p>
+    <dl class="facts">
+      <div><dt>一文の長さ</dt><dd>平均{{ .avg_sentence_chars }}字</dd></div>
+      <div><dt>漢語率</dt><dd>{{ .kango_rate }}%</dd></div>
+      <div><dt>要確認</dt><dd>{{ .warning_count }}件</dd></div>
+    </dl>
     </div>
   </section>
   {{ end }}
 
-  <section class="block screen-only">
+  <section class="block screen-only plain">
     <h2>自治体・学校・支援団体の方へ</h2>
+    <div>
     <p>このページは、許可の申請なしで、印刷・配布・書き換えができます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="noopener">CC BY 4.0</a>）。ブラウザーの「印刷」で、A4の配布資料になります。出典は次のように書いてください。書き換えたときは、変えたことも書いてください（確認日は、書き換える前の文章のものです）。</p>
     <p class="cite">出典: yasashii.org (DroR Corporation)「{{ $plain }}」{{ .Permalink }}（CC BY 4.0、確認日 {{ $p.last_verified }}）</p>
     <p class="small"><a href="{{ "/jichitai/" | relURL }}">作り方と確認の手順、書き換えるときの注意</a></p>
+    </div>
   </section>
 
   <section class="block screen-only">
     <h2>まちがいを 見つけたら</h2>
+    <div>
     <p>この ページに まちがいが あったら、教えて ください。</p>
     <ul>
       <li>メール: <a href="mailto:fix@yasashii.org">fix@yasashii.org</a></li>
       <li>GitHub: <a href="https://github.com/dror-jp/yasashii.org/issues" rel="noopener">issue を 作る</a>（だれでも 見られる 場所に 出ます）</li>
     </ul>
     <p class="small muted">返事が できない ことが あります。一人ひとりの 相談には 答えられません。</p>
+    </div>
   </section>
 
   <div class="print-source">

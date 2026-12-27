@@ -1,0 +1,15 @@
+{{- /* 確認した 公式リンクの 一覧。使い方: {{ partial "source-links.html" .Params.source_links }} */ -}}
+<ul class="official-links">
+  {{ range . }}
+    <li>
+      <a href="{{ .url }}" rel="noopener">
+        <span class="link-label">{{ .label }}</span>
+        <span class="link-meta">
+          <span class="link-publisher">{{ .publisher }}</span>
+          <span class="domain-pill">{{ (urls.Parse .url).Host }}</span>
+          <span class="link-verified">確認日 <time datetime="{{ .verified }}">{{ .verified }}</time></span>
+        </span>
+      </a>
+    </li>
+  {{ end }}
+</ul>

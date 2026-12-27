@@ -1,10 +1,12 @@
 {{ define "main" }}
-<div class="container">
+<div class="page-top"><div class="container">
   <p class="crumb"><a href="{{ "/" | relURL }}">ホーム</a> /</p>
   <div class="page-head">
     <h1>{{ partial "ruby.html" .Title }}</h1>
     {{ with .Params.summary }}<p class="summary">{{ partial "ruby.html" . }}</p>{{ end }}
   </div>
+</div></div>
+<div class="container">
   {{ $page := . }}
   {{ $listed := slice }}
   {{ with .Params.groups }}
@@ -14,25 +16,29 @@
     </ul>
   </nav>
   {{ end }}
-  <div class="content-body">{{ partial "ruby.html" .Content }}</div>
   {{ range .Params.groups }}
-    <h2 class="cat-head" id="{{ .id }}">{{ partial "ruby.html" .title }}</h2>
-    <div class="card-grid">
+  <section class="block" id="{{ .id }}">
+    <h2>{{ partial "ruby.html" .title }}</h2>
+    <div class="doc-list">
       {{ range .docs }}
         {{ $listed = $listed | append . }}
         {{ with $page.GetPage . }}{{ partial "doc-card.html" . }}{{ else }}{{ errorf "bunsho/_index.md: 文書 %q が ありません" . }}{{ end }}
       {{ end }}
     </div>
+  </section>
   {{ end }}
   {{ $rest := slice }}
   {{ range .RegularPages }}
     {{ if not (in $listed (path.Base .File.Dir)) }}{{ $rest = $rest | append . }}{{ end }}
   {{ end }}
   {{ if $rest }}
-    <h2 class="cat-head">そのほか</h2>
-    <div class="card-grid">
+  <section class="block">
+    <h2>そのほか</h2>
+    <div class="doc-list">
       {{ range $rest }}{{ partial "doc-card.html" . }}{{ end }}
     </div>
+  </section>
   {{ end }}
+  {{ with .Content }}<div class="content-body">{{ partial "ruby.html" . }}</div>{{ end }}
 </div>
 {{ end }}

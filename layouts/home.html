@@ -1,34 +1,40 @@
 {{ define "main" }}
-<div class="container">
-  <section class="hero">
-    <p class="declaration">{{ site.Params.notGovernment }} 正しい 役所の ページに 案内します。</p>
-    <h1>役所の ことばは、むずかしい。<br>だから、やさしく 書きなおしました。</h1>
-    <p class="tagline">手続きの やり方と 防災の 情報を、やさしい日本語で 読めます。ぜんぶ 無料です。</p>
-  </section>
-  {{ with .Params.urgent }}
-  <nav class="urgent" aria-labelledby="urgent-title">
-    <h2 id="urgent-title">{{ partial "ruby.html" "急《いそ》いで いる とき" }}</h2>
-    <ul>
-      {{ range . }}<li><a href="{{ .url | relURL }}">{{ partial "ruby.html" .label }}</a></li>{{ end }}
-    </ul>
-  </nav>
-  {{ end }}
-  <h2 class="cat-head">{{ partial "ruby.html" "何《なに》を しらべますか？" }}</h2>
-  {{ with site.GetPage "/bunsho" }}
-  <div class="card-grid">
-    {{ range .Params.groups }}
-      <a class="scene-card" href="{{ "/bunsho/" | relURL }}#{{ .id }}">
-        <h3>{{ partial "ruby.html" .title }}</h3>
-        <p>{{ partial "ruby.html" .desc }}</p>
-      </a>
+{{ $bunsho := site.GetPage "/bunsho" }}
+<section class="page-top hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>役所の ことばは、むずかしい。<br>だから、やさしく 書きなおしました。</h1>
+      <p class="tagline">手続きの やり方と 防災の 情報を、やさしい日本語で 読めます。ぜんぶ 無料です。</p>
+    </div>
+    {{ with .Params.urgent }}
+    <nav class="urgent" aria-labelledby="urgent-title">
+      <h2 id="urgent-title">{{ partial "ruby.html" "急《いそ》いで いる とき" }}</h2>
+      <ul>
+        {{ range . }}<li><a href="{{ .url | relURL }}">{{ partial "ruby.html" .label }}</a></li>{{ end }}
+      </ul>
+    </nav>
     {{ end }}
   </div>
-  {{ end }}
-  <aside class="staff-band">
-    <h2>自治体・学校・支援団体の方へ</h2>
-    <p>掲載文は、許可の申請なしで、印刷・配布・地域に合わせた書き換えができます。作り方、確認の手順、出典の書き方をまとめました。</p>
-    <p><a href="{{ "/jichitai/" | relURL }}">自治体・学校・支援団体の方へのご案内</a></p>
-  </aside>
+</section>
+<div class="container">
+  <h2 class="cat-head" id="shiraberu">{{ partial "ruby.html" "何《なに》を しらべますか？" }}</h2>
+  <div class="topic-grid">
+    {{ range $bunsho.Params.groups }}{{ if ne .id "kinkyu" }}
+    <section class="topic">
+      <h3>{{ with .icon }}<span class="topic-icon">{{ partial "icon.html" . }}</span>{{ end }}<a href="{{ "/bunsho/" | relURL }}#{{ .id }}">{{ partial "ruby.html" .title }}</a></h3>
+      <ul>
+        {{ range .docs }}{{ with $bunsho.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ partial "ruby.html" .Title }}</a></li>{{ end }}{{ end }}
+      </ul>
+    </section>
+    {{ end }}{{ end }}
+  </div>
   <div class="content-body">{{ partial "ruby.html" .Content }}</div>
+  <aside class="staff-band plain">
+    <h2>自治体・学校・支援団体の方へ</h2>
+    <div>
+      <p>掲載文は、許可の申請なしで、印刷・配布・地域に合わせた書き換えができます。作り方、確認の手順、出典の書き方をまとめました。</p>
+      <p><a href="{{ "/jichitai/" | relURL }}">自治体・学校・支援団体の方へのご案内</a></p>
+    </div>
+  </aside>
 </div>
 {{ end }}

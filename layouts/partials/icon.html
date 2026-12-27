@@ -1,0 +1,11 @@
+{{- /* Line icons, same stroke and size. Usage: {{ partial "icon.html" "home" }} */ -}}
+{{- $p := dict
+  "home" `<path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>`
+  "card" `<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.5-1.8 5.5-1.8 6 0"/><path d="M14.5 10h4"/><path d="M14.5 14h4"/>`
+  "hospital" `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/>`
+  "child" `<circle cx="8" cy="6" r="3"/><path d="M3 21v-6a5 5 0 0 1 9-3"/><circle cx="16.5" cy="13" r="2.5"/><path d="M12 21a4.5 4.5 0 0 1 9 0"/>`
+  "work" `<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V4h7v3.5"/><path d="M3 13h18"/>`
+  "shield" `<path d="M12 3l8 3v6c0 4.5-3.3 7.7-8 9-4.7-1.3-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>` -}}
+{{- with index $p . -}}
+<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ . | safeHTML }}</svg>
+{{- end -}}
