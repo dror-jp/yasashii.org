@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "BIZ UDPGothic", "Yu Gothic Medium", "Yu Gothic", Meiryo, sans-serif;
+  font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "BIZ UDGothic", "Yu Gothic Medium", "Yu Gothic", Meiryo, sans-serif;
   font-size: 18px;
   line-height: 2.05;
   -webkit-text-size-adjust: 100%;
@@ -51,6 +51,7 @@ p { margin: 0 0 16px; }
 
 /* ruby */
 ruby { ruby-align: center; white-space: nowrap; }
+h1 ruby { white-space: normal; }
 ruby rt { font-size: max(0.5em, 10px); color: var(--muted); letter-spacing: 0; font-weight: 400; }
 body:has(#ruby-toggle:not(:checked)) rt { display: none; }
 
@@ -101,7 +102,7 @@ body:has(#ruby-toggle:not(:checked)) rt { display: none; }
 
 /* 要点の 表 */
 .facts { display: grid; margin: 24px 0 0; border-top: 2px solid var(--ink); line-height: 1.7; }
-.facts > div { display: grid; grid-template-columns: 7em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts > div { display: grid; grid-template-columns: minmax(0, 7em) minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font-size: 16px; color: var(--muted); }
 .facts dd { margin: 0; font-weight: 700; }
 
@@ -137,8 +138,7 @@ body:has(#ruby-toggle:not(:checked)) rt { display: none; }
 }
 
 /* 窓口で 見せる ことば：スマートフォンの 画面を そのまま 見せられる 大きさ */
-.content-body > h2[id^="窓口"][id*="言う"] + p { font-size: clamp(22px, 3.2vw, 27px); font-weight: 700; line-height: 1.9; }
-.content-body > h2[id^="窓口"][id*="言う"] + p { border: 3px solid var(--brand); padding: 12px 20px; }
+.phrase { font-size: clamp(22px, 3.2vw, 27px); font-weight: 700; line-height: 1.9; border: 3px solid var(--brand); padding: 12px 20px; }
 
 /* ---------- home ---------- */
 .hero { padding: 32px 0 36px; }
@@ -219,9 +219,12 @@ body:has(#ruby-toggle:not(:checked)) rt { display: none; }
 .print-source { display: none; }
 @media print {
   @page { size: A4; margin: 15mm 16mm; }
-  body { font-size: 12pt; line-height: 1.85; }
+  body { font-size: 12pt; line-height: 1.72; }
+  .gov-notice { background: none; color: #000; font-size: 9pt; }
+  .gov-notice .container { padding: 0 0 4pt; }
+  .site-header { border: 0; }
   .container { max-width: none; padding: 0; }
-  .site-header, .site-footer, .skip-link, .crumb, .toc, .other-lang, .related, .screen-only, .urgent { display: none !important; }
+  .site-header > .container, .site-footer, .skip-link, .crumb, .toc, .other-lang, .related, .screen-only, .urgent { display: none !important; }
   .page-top { background: none; padding: 0 0 8pt; border-bottom: 2px solid #26201B; }
   .summary { font-size: 12.5pt; }
   .verified { margin-top: 4pt; font-size: 10.5pt; }
@@ -229,7 +232,10 @@ body:has(#ruby-toggle:not(:checked)) rt { display: none; }
   h2 { font-size: 14pt; }
   .content-body { padding: 0; }
   .content-body h2 { margin: 12pt 0 2pt; padding-top: 8pt; border-color: #999; }
-  .content-body > h2[id^="窓口"][id*="言う"] + p { font-size: 15pt; border: 2px solid #26201B; break-inside: avoid; }
+  .phrase { font-size: 15pt; border: 2px solid #26201B; padding: 4pt 12pt; break-inside: avoid; }
+  .small, .official-links .link-meta { font-size: 9.5pt; }
+  .content-body p { margin-bottom: 8pt; }
+  .content-body li { margin-bottom: 3pt; }
   h2, h3, dt { break-after: avoid; }
   li, dd, .official-links li { break-inside: avoid; }
   .block { padding: 12pt 0 0; margin-top: 8pt; break-inside: avoid; }
@@ -237,7 +243,7 @@ body:has(#ruby-toggle:not(:checked)) rt { display: none; }
   .official-links a { border: 0; padding: 3pt 0; }
   .official-links a::after { content: attr(href); display: block; font-size: 8pt; overflow-wrap: anywhere; }
   a { color: inherit; }
-  .print-source { display: flex; gap: 12pt; align-items: center; margin-top: 18pt; padding-top: 8pt; border-top: 1px solid #26201B; font-size: 9pt; line-height: 1.6; break-inside: avoid; }
+  .print-source { display: flex; gap: 12pt; align-items: center; margin-top: 10pt; padding-top: 6pt; border-top: 1px solid #26201B; font-size: 9pt; line-height: 1.6; break-inside: avoid; }
   .print-source img { width: 24mm; height: 24mm; }
   .print-source p { margin: 0; overflow-wrap: anywhere; }
 }

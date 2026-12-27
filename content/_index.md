@@ -9,6 +9,10 @@ urgent:
     url: "/bunsho/tsunami/"
   - label: "台風《たいふう》・大雨《おおあめ》"
     url: "/bunsho/taifu-ooame/"
+  - label: "避難所《ひなんじょ》"
+    url: "/bunsho/hinanjo/"
+  - label: "家族《かぞく》に 連絡《れんらく》する（171）"
+    url: "/bunsho/dengon-171/"
 ---
 
 ## この サイトの 約束《やくそく》

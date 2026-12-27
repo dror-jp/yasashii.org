@@ -8,7 +8,7 @@
     <h1>{{ partial "ruby.html" .Title }}</h1>
     <p class="summary">{{ partial "ruby.html" $p.summary }}</p>
     {{ if eq $p.tier "verified" }}
-    <p class="verified">人が 確認しました（<time datetime="{{ $p.last_verified }}">{{ $p.last_verified }}</time>）。<a href="#moto">もとの 情報 {{ len $p.source_links }}件</a></p>
+    <p class="verified">人が 確認しました（<time datetime="{{ $p.last_verified }}">{{ $p.last_verified }}</time>）。<a href="#moto">もとの 情報 {{ len $p.source_links }}件（確認済み）</a></p>
     {{ else }}
     <p class="draft">下書き — まだ 人の 確認が 終わっていません</p>
     {{ end }}
@@ -23,7 +23,8 @@
   </nav>
   {{ end }}
 
-  <div class="content-body">{{ partial "ruby.html" .Content }}</div>
+  {{- /* 「…」だけの 段落は、窓口で 見せる ことば。枠で 囲む */}}
+  <div class="content-body">{{ partial "ruby.html" (.Content | replaceRE `<p>(「[^\n]*」)</p>` `<p class="phrase">$1</p>`) }}</div>
 
   {{ with index (.Parent.Params.other_languages | default dict) $id }}
   <p class="other-lang">ほかの ことばの 案内（東京の 情報。この ページの 翻訳では ありません）:
