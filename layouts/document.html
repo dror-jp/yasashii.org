@@ -27,7 +27,7 @@
   <div class="content-body">{{ partial "ruby.html" .Content }}</div>
 
   {{ with index (.Parent.Params.other_languages | default dict) $id }}
-  <p class="other-lang">ほかの ことばで 読む（東京の 案内・official.tokyo.jp）:
+  <p class="other-lang">ほかの ことばの 案内（東京の 情報。この ページの 翻訳では ありません）:
     <a href="https://official.tokyo.jp/{{ . }}" lang="en" hreflang="en">English</a>
     <a href="https://official.tokyo.jp/zh/{{ . }}" lang="zh-Hans" hreflang="zh-Hans">中文</a>
     <a href="https://official.tokyo.jp/vi/{{ . }}" lang="vi" hreflang="vi">Tiếng Việt</a>
@@ -94,7 +94,7 @@
 
   <section class="block screen-only">
     <h2>自治体・学校・支援団体の方へ</h2>
-    <p>このページは、許可の申請なしで、印刷・配布・書き換えができます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="noopener">CC BY 4.0</a>）。ブラウザーの「印刷」で、A4の配布資料になります。出典は次のように書いてください。</p>
+    <p>このページは、許可の申請なしで、印刷・配布・書き換えができます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="noopener">CC BY 4.0</a>）。ブラウザーの「印刷」で、A4の配布資料になります。出典は次のように書いてください。書き換えたときは、変えたことも書いてください（確認日は、書き換える前の文章のものです）。</p>
     <p class="cite">出典: yasashii.org (DroR Corporation)「{{ $plain }}」{{ .Permalink }}（CC BY 4.0、確認日 {{ $p.last_verified }}）</p>
     <p class="small"><a href="{{ "/jichitai/" | relURL }}">作り方と確認の手順、書き換えるときの注意</a></p>
   </section>

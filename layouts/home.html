@@ -19,7 +19,7 @@
     {{ range .Params.groups }}
       <a class="scene-card" href="{{ "/bunsho/" | relURL }}#{{ .id }}">
         <h3>{{ partial "ruby.html" .title }}</h3>
-        <p>{{ .desc }}</p>
+        <p>{{ partial "ruby.html" .desc }}</p>
       </a>
     {{ end }}
   </div>

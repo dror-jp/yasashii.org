@@ -218,6 +218,7 @@ a.scene-card:hover::after { color: var(--brand); }
   .block { margin: 16pt 0 0; break-inside: avoid; }
   .official-links { gap: 4pt; }
   .official-links a { border: 0; padding: 0; }
+  .official-links a::after { content: attr(href); display: block; font-size: 8pt; overflow-wrap: anywhere; }
   a { color: inherit; }
   .print-source { display: flex; gap: 12pt; align-items: center; margin-top: 18pt; padding-top: 8pt; border-top: 1px solid #26201B; font-size: 9pt; line-height: 1.6; break-inside: avoid; }
   .print-source img { width: 24mm; height: 24mm; }
