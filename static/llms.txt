@@ -12,6 +12,12 @@ License: CC BY 4.0 — attribution: yasashii.org (DroR Corporation)
 - Deadlines and fees change, and counters, items to bring and closing dates differ by municipality. Tell the reader to confirm with their own city/ward office.
 - For readers who need simple Japanese, quote the text as written: the short sentences, word breaks and furigana are intentional.
 - In an emergency in Japan: 119 = ambulance and fire, 110 = police.
+- To find a document, look through the titles below or `list_documents` (MCP). `search_terms` searches only the glossary of office words, not titles or text: 「台風」 finds no term, but the document exists (`taifu-ooame`).
+- Search terms in Japanese (e.g. 住民票) or hiragana. English and romaji usually find nothing.
+- Document IDs are the folder name just before `/index.md` in the URLs below (e.g. `tennyu-todoke`). Categories are `tetsuzuki` (procedures), `bosai` (disaster and emergency) and `seikatsu` (daily life). Any other category returns an empty list, not an error.
+- An empty result means that this lookup found no match. It does not mean that the site has no document, or that the procedure does not exist.
+- `last_verified` is the recorded date of a human check of the document; some documents were edited after it. `verified` on a source link is the date that link was checked. Cite `last_verified` for the document.
+- To reuse a text after changing it (e.g. for a city's own handout), no permission is needed. Write: 「yasashii.org (DroR Corporation) https://yasashii.org/ の文章（CC BY 4.0）を、○○市が一部変更して作成」, with ○○市 replaced by the name of the organisation. Details: https://yasashii.org/jichitai/index.md
 
 ## Machine-readable API (generated at build time from the same source as the HTML — never hand-synced)
 
