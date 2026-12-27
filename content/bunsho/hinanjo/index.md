@@ -6,8 +6,8 @@ category: "bosai"
 tier: "verified"
 last_verified: "2026-07-29"
 scores:
-  avg_sentence_chars: 20.9
-  kango_rate: 21.9
+  avg_sentence_chars: 22
+  kango_rate: 19.7
   warning_count: 1
 source_links:
   - label: "「指定緊急避難場所」と「指定避難所」の違いについて（内閣府）"
@@ -16,6 +16,10 @@ source_links:
     verified: "2026-10-09"
   - label: "外国人のための減災のポイント（内閣府）"
     url: "https://www.bousai.go.jp/kyoiku/gensai/index.html"
+    publisher: "内閣府（防災担当）"
+    verified: "2026-10-09"
+  - label: "避難情報に関するガイドライン（内閣府）"
+    url: "https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/"
     publisher: "内閣府（防災担当）"
     verified: "2026-10-09"
 terms:
@@ -40,7 +44,15 @@ terms:
 ## いつ 行きますか？
 
 - 家が こわれた とき。家に いると 危ない とき。
-- テレビや スマートフォンで「警戒《けいかい》レベル4」が 出た とき。
+- 台風《たいふう》や 大雨《おおあめ》で、逃げる とき。
+
+台風や 大雨の ときは、テレビや スマートフォンで「警戒《けいかい》レベル」の 数字を 見て ください。
+
+- **レベル3**: お年寄《としよ》り、体の 不自由《ふじゆう》な 人、小さい 子どもが いる 家族は、逃げはじめて ください。
+- **レベル4まで**: 危ない 場所に いる 人は、全員 逃げて ください。
+
+レベル5を 待たないで ください。
+くわしくは [台風・大雨の とき](/bunsho/taifu-ooame/) を 見て ください。
 
 行く 場所は、役所《やくしょ》の サイトの「ハザードマップ」で、災害の 前に しらべて おいて ください。
 
