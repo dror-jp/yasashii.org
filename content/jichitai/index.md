@@ -10,8 +10,8 @@ glance:
     value: "CC BY 4.0（出典を書けば、印刷・配布・書き換えができます。書き換えたときは、変えたことも書いてください）"
   - label: "運営"
     value: "民間企業の株式会社DroR。国や自治体のサイトではなく、委託や認定も受けていません"
-  - label: "広告・追跡"
-    value: "ありません"
+  - label: "広告・閲覧の統計"
+    value: "広告はありません。閲覧数は、Cookieを使わない方法（Cloudflare Web Analytics）で数えています"
 ---
 
 ## yasashii.org について
@@ -62,7 +62,7 @@ yasashii.org (DroR Corporation) https://yasashii.org/ の文章（CC BY 4.0）�
 
 ## 安全性とプライバシー
 
-- 広告はありません。アクセス解析などの、利用者を追跡するプログラムは使っていません。
+- 広告はなく、Cookieも使っていません。どのページが読まれているかを知るため、Cloudflare Web Analytics で閲覧数を数えています。
 - ページを読むために、個人情報の入力や会員登録を求めることはありません。
 - 通信の記録の扱いは[プライバシー](/disclaimer/#privacy)に書いています。
 
