@@ -5,7 +5,7 @@ summary: "役所の 手続き、防災、生活の 情報を、やさしい日�
 # 文書を 足したら、必ず どこかの docs に id を 入れて ください（入れないと「そのほか」に 出ます）。
 groups:
   - id: "kinkyu"
-    title: "急《いそ》いで いる とき・災害《さいがい》の とき"
+    title: "急《いそ》いで いる とき・災害《さいがい》"
     desc: "救急車、地震、津波、台風、避難所、家族への 連絡"
     docs: ["kyukyusha-119", "jishin", "tsunami", "taifu-ooame", "hinanjo", "dengon-171"]
   - id: "hikkoshi"
