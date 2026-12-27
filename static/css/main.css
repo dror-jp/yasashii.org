@@ -50,7 +50,7 @@ p { margin: 0 0 16px; }
 .plain { line-height: 1.9; }
 
 /* ruby */
-ruby { ruby-align: center; }
+ruby { ruby-align: center; white-space: nowrap; }
 ruby rt { font-size: max(0.5em, 10px); color: var(--muted); letter-spacing: 0; font-weight: 400; }
 body:has(#ruby-toggle:not(:checked)) rt { display: none; }
 
@@ -89,12 +89,13 @@ body:has(#ruby-toggle:not(:checked)) rt { display: none; }
 
 /* ---------- page top ---------- */
 .page-top { background: var(--bg-soft); padding: 14px 0 32px; }
-.crumb { font-size: 16px; margin: 0 0 14px; color: var(--muted); }
+.crumb { font-size: 16px; margin: 0 0 30px; color: var(--muted); }
 .crumb a { color: var(--muted); }
 .page-head { max-width: 820px; }
-.summary, .hero .tagline { font-size: 20px; margin: 0; }
+.summary, .hero .tagline { font-size: 20px; margin: 0; text-wrap: pretty; }
 .verified, .draft { margin: 16px 0 0; font-size: 16px; }
 .verified::before { content: "✓"; font-weight: 900; color: var(--ok); margin-right: 8px; }
+.verified a { display: inline-block; }
 .verified time { font-weight: 700; font-variant-numeric: tabular-nums; }
 .draft { font-weight: 700; border-left: 6px solid #C99A2E; padding-left: 12px; }
 
@@ -115,7 +116,7 @@ body:has(#ruby-toggle:not(:checked)) rt { display: none; }
 .toc + .block { border-top: 0; }
 .block > :last-child > :last-child, .block > p:last-child { margin-bottom: 0; }
 @media screen and (min-width: 900px) {
-  .block, .staff-band { display: grid; grid-template-columns: var(--rail) minmax(0, 700px); column-gap: var(--gap); padding: 36px 0; }
+  .block, .staff-band { display: grid; grid-template-columns: var(--rail) minmax(0, 706px); column-gap: var(--gap); padding: 36px 0; }
   .block > h2, .staff-band > h2 { margin: 0; }
 }
 .content-body { padding: 8px 0 28px; }
@@ -125,29 +126,26 @@ body:has(#ruby-toggle:not(:checked)) rt { display: none; }
 .content-body li { margin-bottom: 8px; }
 .content-body li::marker { color: var(--brand-dark); font-weight: 700; }
 @media screen and (min-width: 900px) {
-  .content-body { display: grid; grid-template-columns: calc(var(--rail) + var(--gap)) minmax(0, 700px); }
+  .content-body { container-type: inline-size; display: grid; grid-template-columns: calc(var(--rail) + var(--gap)) minmax(0, 706px); }
   .content-body > * { grid-column: 2; min-width: 0; }
-  .content-body > h2 { grid-column: 1; margin: 16px 0 0; padding: 28px var(--gap) 0 0; }
-  .content-body > h2 + * { margin-top: 16px; padding-top: 28px; position: relative; }
-  .content-body > h2 + *::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--line); }
-  .content-body > h2:first-child + *::before { display: none; }
+  .content-body > h2 { grid-column: 1; margin: 16px 0 0; padding: 28px var(--gap) 0 0; border: 0; position: relative; }
+  .content-body > h2::before { content: ""; position: absolute; left: 0; top: 0; width: 100cqi; border-top: 1px solid var(--line); }
+  .content-body > h2 + * { margin-top: 44px; }
+  .content-body > h2:first-child + * { margin-top: 28px; }
+  .content-body > h2:first-child::before { display: none; }
 }
 
 /* 窓口で 見せる ことば：スマートフォンの 画面を そのまま 見せられる 大きさ */
 .content-body > h2[id^="窓口"][id*="言う"] + p { font-size: clamp(22px, 3.2vw, 27px); font-weight: 700; line-height: 1.9; }
 .content-body > h2[id^="窓口"][id*="言う"] + p { border: 3px solid var(--brand); padding: 12px 20px; }
-@media screen and (min-width: 900px) {
-  .content-body > h2[id^="窓口"][id*="言う"] + p { margin-top: 36px; }
-  .content-body > h2[id^="窓口"][id*="言う"] + p::before { display: none; }
-}
 
 /* ---------- home ---------- */
 .hero { padding: 32px 0 36px; }
-.hero h1 { font-size: clamp(27px, 3.9vw, 40px); }
+.hero h1 { font-size: clamp(27px, 3.6vw, 36px); }
 .hero-grid { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 900px) {
   .hero { padding: 56px 0; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr) 330px; gap: 48px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; }
 }
 .urgent { background: var(--bg); border: 1px solid var(--brand); border-top-width: 6px; padding: 14px 22px 16px; }
 .urgent h2 { font-size: 20px; margin: 0; }
