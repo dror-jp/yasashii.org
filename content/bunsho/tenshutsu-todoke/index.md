@@ -1,5 +1,6 @@
 ---
 title: "転出届《てんしゅつとどけ》の 出し方"
+search_title: "転出届の出し方（引っ越しの手続き）"
 summary: "別の まちに 引っ越す ときは、今の まちの 役所に「転出届」を 出します。引っ越す 前に 出します。"
 layout: "document"
 category: "tetsuzuki"

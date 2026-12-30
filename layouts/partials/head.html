@@ -1,7 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $title := printf "%s — %s" (.Title | replaceRE "《[^》]*》" "") site.Title -}}
-{{- if .IsHome }}{{ $title = printf "%s — %s" site.Title site.Params.tagline }}{{ end -}}
+{{- /* 検索結果に 出る 題名。ページの 見出し（h1）は 変えない。分かち書きの 空白を とり、文書には「やさしい日本語」を 足す。
+     front matter の search_title が あれば、それを 使う。 */ -}}
+{{- $title := .Params.search_title | default (.Title | replaceRE "《[^》]*》" "" | replaceRE " " "") -}}
+{{- if eq .Params.layout "document" }}{{ $title = printf "%s｜やさしい日本語" $title }}{{ end -}}
+{{- $title = printf "%s — %s" $title site.Title -}}
 {{- $desc := "" -}}
 {{- with .Params.summary }}{{ $desc = . | replaceRE "《[^》]*》" "" }}{{ else }}{{ $desc = printf "役所の 手続きと 防災の 情報を、やさしい 日本語で 読めます。%s" site.Params.notGovernment }}{{ end }}
 <title>{{ $title }}</title>

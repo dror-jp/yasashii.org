@@ -1,5 +1,6 @@
 ---
 title: "救急車《きゅうきゅうしゃ》の 呼び方（119番）"
+search_title: "119番のかけ方・救急車の呼び方"
 summary: "急な 病気や 大きな けがの ときは、電話で 119に かけます。無料です。呼び方を 説明します。"
 layout: "document"
 category: "bosai"

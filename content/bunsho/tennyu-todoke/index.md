@@ -1,5 +1,6 @@
 ---
 title: "転入届《てんにゅうとどけ》の 出し方"
+search_title: "転入届の出し方（引っ越しの手続き）"
 summary: "引っ越しを したら、新しい まちの 役所に「転入届」を 出します。14日以内です。"
 layout: "document"
 category: "tetsuzuki"

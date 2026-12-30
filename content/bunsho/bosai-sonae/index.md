@@ -1,5 +1,6 @@
 ---
 title: "災害《さいがい》の 準備《じゅんび》"
+search_title: "防災・災害の準備（家に置いておくもの）"
 summary: "日本は、地震や 台風が 多い 国です。何も ない ときに、準備を して ください。"
 layout: "document"
 category: "bosai"
