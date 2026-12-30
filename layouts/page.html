@@ -13,7 +13,6 @@
   </div>
 </div></div>
 <div class="container{{ if $plain }} plain{{ end }}">
-  <div class="content-body">{{ partial "ruby.html" .Content }}</div>
   {{ if .Params.show_docs }}{{ $bunsho := site.GetPage "/bunsho" }}
   <section class="block" id="haifu">
     <h2>印刷して配布できる文書</h2>
@@ -28,6 +27,7 @@
     </div>
   </section>
   {{ end }}
+  <div class="content-body">{{ partial "ruby.html" .Content }}</div>
   {{ with .Params.source_links }}
   <section class="block" id="links">
     <h2>リンク（確認済み）</h2>

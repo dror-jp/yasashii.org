@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- /* 検索結果に 出る 題名。ページの 見出し（h1）は 変えない。分かち書きの 空白を とり、文書には「やさしい日本語」を 足す。
      front matter の search_title が あれば、それを 使う。 */ -}}
-{{- $title := .Params.search_title | default (.Title | replaceRE "《[^》]*》" "" | replaceRE " " "") -}}
+{{- $title := .Params.search_title | default (.Title | replaceRE "《[^》]*》" "" | replaceRE "([^\\x00-\\x7F]) +" "$1" | replaceRE " +([^\\x00-\\x7F])" "$1") -}}
 {{- if eq .Params.layout "document" }}{{ $title = printf "%s｜やさしい日本語" $title }}{{ end -}}
 {{- $title = printf "%s — %s" $title site.Title -}}
 {{- $desc := "" -}}
