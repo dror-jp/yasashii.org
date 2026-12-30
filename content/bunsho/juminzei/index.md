@@ -1,5 +1,6 @@
 ---
 title: "住民税《じゅうみんぜい》 まちに 払う 税金《ぜいきん》"
+search_title: "住民税（まちに払う税金）"
 summary: "住民税は、住んでいる まちに 払う 税金です。去年の 収入《しゅうにゅう》で 金額《きんがく》が 決まります。"
 layout: "document"
 category: "tetsuzuki"

@@ -1,5 +1,6 @@
 ---
 title: "ホーム"
+search_title: "やさしい日本語で読む 役所の手続きと防災（無料）"
 urgent:
   - label: "救急車《きゅうきゅうしゃ》を 呼《よ》ぶ（119）"
     url: "/bunsho/kyukyusha-119/"

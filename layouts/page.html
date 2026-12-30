@@ -13,6 +13,20 @@
   </div>
 </div></div>
 <div class="container{{ if $plain }} plain{{ end }}">
+  {{ if .Params.show_docs }}{{ $bunsho := site.GetPage "/bunsho" }}
+  <section class="block" id="haifu">
+    <h2>印刷して配布できる文書</h2>
+    <div>
+      <p>文書を開き、ブラウザーの印刷機能を使ってください。</p>
+      {{ range $bunsho.Params.groups }}
+      <h3>{{ .title | replaceRE "《[^》]*》" "" | replaceRE " " "" }}</h3>
+      <ul>
+        {{ range .docs }}{{ with $bunsho.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title | replaceRE "《[^》]*》" "" }}</a></li>{{ end }}{{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
   <div class="content-body">{{ partial "ruby.html" .Content }}</div>
   {{ with .Params.source_links }}
   <section class="block" id="links">
